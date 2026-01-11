@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculette de Moyenne - Simple et Efficace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .calculator, .results {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .grade-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .grade-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+        
+        .grade-input input:focus {
+            outline: none;
+            border-color: #2575fc;
+        }
+        
+        .coefficient {
+            width: 70px;
+        }
+        
+        .remove-grade {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .remove-grade:hover {
+            background-color: #ff3742;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .add-btn {
+            background-color: #2ed573;
+            color: white;
+        }
+        
+        .add-btn:hover {
+            background-color: #25c464;
+        }
+        
+        .calculate-btn {
+            background-color: #2575fc;
+            color: white;
+            flex: 1;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #1a68f0;
+        }
+        
+        .reset-btn {
+            background-color: #ffa502;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #f09400;
+        }
+        
+        .result-box {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .average {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .mention {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .grade-list {
+            margin-top: 20px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        
+        .grade-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .grade-value {
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .instructions {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 5px solid #2575fc;
+        }
+        
+        .instructions h3 {
+            color: #2575fc;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .grade-count {
+            font-weight: bold;
+            color: #2575fc;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        .error {
+            color: #ff4757;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success {
+            color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-calculator"></i> Calculette de Moyenne</h1>
+        <p class="tagline">Calculez votre moyenne en quelques clics, sans vous casser la tête !</p>
+    </header>
+    
+    <div class="container">
+        <section class="calculator">
+            <h2><i class="fas fa-edit"></i> Ajoutez vos notes</h2>
+            <div id="grade-inputs">
+                <!-- Les champs de notes seront ajoutés ici par JavaScript -->
+                <div class="grade-input">
+                    <input type="number" class="grade" placeholder="Note (sur 20)" min="0" max="20" step="0.1">
+                    <input type="number" class="coefficient" placeholder="Coef." min="1" value="1">
+                    <button class="remove-grade" title="Supprimer cette note"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button id="add-grade" class="add-btn">
+                    <i class="fas fa-plus"></i> Ajouter une note
+                </button>
+                <button id="calculate" class="calculate-btn">
+                    <i class="fas fa-calculator"></i> Calculer la moyenne
+                </button>
+                <button id="reset" class="reset-btn">
+                    <i class="fas fa-redo"></i> Réinitialiser
+                </button>
+            </div>
+            
+            <div id="error-message" class="error"></div>
+        </section>
+        
+        <section class="results">
+            <h2><i class="fas fa-chart-line"></i> Résultats</h2>
+            <div class="grade-count" id="grade-count">Aucune note ajoutée</div>
+            
+            <div id="grade-list" class="grade-list">
+                <div class="empty-message">Ajoutez des notes pour les voir apparaître ici</div>
+            </div>
+            
+            <div id="result-container" class="result-box" style="display: none;">
+                <h3>Votre moyenne est :</h3>
+                <div class="average" id="average">0.00</div>
+                <div class="mention" id="mention"></div>
+                <p id="result-details"></p>
+            </div>
+        </section>
+    </div>
+    
+    <div class="instructions">
+        <h3><i class="fas fa-info-circle"></i> Comment utiliser cette calculette</h3>
+        <ul>
+            <li>Ajoutez vos notes une par une en utilisant le bouton "Ajouter une note"</li>
+            <li>Pour chaque note, indiquez la valeur (sur 20) et son coefficient</li>
+            <li>Le coefficient est facultatif, par défaut il est de 1</li>
+            <li>Cliquez sur "Calculer la moyenne" pour obtenir votre moyenne pondérée</li>
+            <li>Utilisez "Réinitialiser" pour tout effacer et recommencer</li>
+        </ul>
+    </div>
+    
+    <footer>
+        <p>Calculette de moyenne © 2023 - Conçue pour simplifier vos calculs</p>
+        <p>Les données ne sont pas enregistrées et restent uniquement sur votre appareil</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments du DOM
+            const gradeInputsContainer = document.getElementById('grade-inputs');
+            const addGradeBtn = document.getElementById('add-grade');
+            const calculateBtn = document.getElementById('calculate');
+            const resetBtn = document.getElementById('reset');
+            const gradeCount = document.getElementById('grade-count');
+            const gradeList = document.getElementById('grade-list');
+            const resultContainer = document.getElementById('result-container');
+            const averageElement = document.getElementById('average');
+            const mentionElement = document.getElementById('mention');
+            const resultDetails = document.getElementById('result-details');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Compteur de notes
+            let gradeCounter = 1;
+            
+            // Initialiser avec 3 champs de notes par défaut
+            for (let i = 0; i < 2; i++) {
+                addGradeField();
+            }
+            
+            // Fonction pour ajouter un champ de note
+            function addGradeField() {
+                const newGradeInput = document.createElement('div');
+                newGradeInput.className = 'grade-input';
+                newGradeInput.innerHTML = `
+                    <input type="number" class="grade" placeholder="Note (sur 20)" min="0" max="20" step="0.1">
+                    <input type="number" class="coefficient" placeholder="Coef." min="1" value="1">
+                    <button class="remove-grade" title="Supprimer cette note"><i class="fas fa-times"></i></button>
+                `;
+                
+                gradeInputsContainer.appendChild(newGradeInput);
+                
+                // Ajouter un événement pour supprimer cette note
+                const removeBtn = newGradeInput.querySelector('.remove-grade');
+                removeBtn.addEventListener('click', function() {
+                    if (gradeInputsContainer.children.length > 1) {
+                        newGradeInput.remove();
+                        updateGradeList();
+                        updateGradeCount();
+                    }
+                });
+                
+                // Mettre à jour la liste quand une note est modifiée
+                const gradeInput = newGradeInput.querySelector('.grade');
+                const coeffInput = newGradeInput.querySelector('.coefficient');
+                
+                gradeInput.addEventListener('input', updateGradeList);
+                coeffInput.addEventListener('input', updateGradeList);
+                
+                updateGradeCount();
+            }
+            
+            // Fonction pour mettre à jour le compteur de notes
+            function updateGradeCount() {
+                const gradeInputs = document.querySelectorAll('.grade-input');
+                const validGrades = Array.from(gradeInputs).filter(input => {
+                    const gradeValue = input.querySelector('.grade').value;
+                    return gradeValue && !isNaN(parseFloat(gradeValue)) && parseFloat(gradeValue) >= 0;
+                }).length;
+                
+                if (validGrades === 0) {
+                    gradeCount.textContent = 'Aucune note ajoutée';
+                } else if (validGrades === 1) {
+                    gradeCount.textContent = '1 note ajoutée';
+                } else {
+                    gradeCount.textContent = `${validGrades} notes ajoutées`;
+                }
+            }
+            
+            // Fonction pour mettre à jour la liste des notes
+            function updateGradeList() {
+                const gradeInputs = document.querySelectorAll('.grade-input');
+                const validGrades = [];
+                
+                gradeInputs.forEach(input => {
+                    const gradeValue = input.querySelector('.grade').value;
+                    const coeffValue = input.querySelector('.coefficient').value;
+                    
+                    if (gradeValue && !isNaN(parseFloat(gradeValue)) && parseFloat(gradeValue) >= 0) {
+                        const grade = parseFloat(gradeValue);
+                        const coeff = coeffValue && !isNaN(parseFloat(coeffValue)) && parseFloat(coeffValue) > 0 ? parseFloat(coeffValue) : 1;
+                        
+                        validGrades.push({ grade, coeff });
+                    }
+                });
+                
+                // Mettre à jour l'affichage de la liste
+                if (validGrades.length === 0) {
+                    gradeList.innerHTML = '<div class="empty-message">Ajoutez des notes pour les voir apparaître ici</div>';
+                } else {
+                    let listHTML = '';
+                    validGrades.forEach((item, index) => {
+                        listHTML += `
+                            <div class="grade-item">
+                                <span>Note ${index + 1}</span>
+                                <div>
+                                    <span class="grade-value">${item.grade.toFixed(2)}/20</span>
+                                    <span> (coeff. ${item.coeff})</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    gradeList.innerHTML = listHTML;
+                }
+                
+                updateGradeCount();
+            }
+            
+            // Fonction pour calculer la moyenne
+            function calculateAverage() {
+                const gradeInputs = document.querySelectorAll('.grade-input');
+                let totalWeighted = 0;
+                let totalCoeff = 0;
+                const grades = [];
+                
+                // Cacher les messages d'erreur
+                errorMessage.style.display = 'none';
+                errorMessage.textContent = '';
+                
+                gradeInputs.forEach(input => {
+                    const gradeValue = input.querySelector('.grade').value;
+                    const coeffValue = input.querySelector('.coefficient').value;
+                    
+                    if (gradeValue && !isNaN(parseFloat(gradeValue))) {
+                        const grade = parseFloat(gradeValue);
+                        
+                        // Vérifier si la note est valide (entre 0 et 20)
+                        if (grade < 0 || grade > 20) {
+                            errorMessage.textContent = 'Les notes doivent être comprises entre 0 et 20';
+                            errorMessage.style.display = 'block';
+                            return;
+                        }
+                        
+                        const coeff = coeffValue && !isNaN(parseFloat(coeffValue)) && parseFloat(coeffValue) > 0 ? parseFloat(coeffValue) : 1;
+                        
+                        totalWeighted += grade * coeff;
+                        totalCoeff += coeff;
+                        grades.push({ grade, coeff });
+                    }
+                });
+                
+                // Vérifier qu'il y a au moins une note valide
+                if (grades.length === 0) {
+                    errorMessage.textContent = 'Veuillez ajouter au moins une note valide';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Calculer la moyenne
+                const average = totalWeighted / totalCoeff;
+                
+                // Afficher le résultat
+                displayResult(average, grades);
+                
+                // Mettre à jour la liste des notes
+                updateGradeList();
+            }
+            
+            // Fonction pour afficher le résultat
+            function displayResult(average, grades) {
+                resultContainer.style.display = 'block';
+                averageElement.textContent = average.toFixed(2);
+                
+                // Déterminer la mention
+                let mention = '';
+                let mentionColor = '';
+                
+                if (average >= 16) {
+                    mention = 'Très Bien';
+                    mentionColor = '#2ed573';
+                } else if (average >= 14) {
+                    mention = 'Bien';
+                    mentionColor = '#7bed9f';
+                } else if (average >= 12) {
+                    mention = 'Assez Bien';
+                    mentionColor = '#70a1ff';
+                } else if (average >= 10) {
+                    mention = 'Passable';
+                    mentionColor = '#ffa502';
+                } else {
+                    mention = 'Insuffisant';
+                    mentionColor = '#ff4757';
+                }
+                
+                mentionElement.textContent = mention;
+                mentionElement.style.color = mentionColor;
+                
+                // Afficher les détails
+                resultDetails.textContent = `Sur la base de ${grades.length} note${grades.length > 1 ? 's' : ''}, avec une somme des coefficients de ${grades.reduce((sum, grade) => sum + grade.coeff, 0).toFixed(1)}`;
+            }
+            
+            // Fonction pour réinitialiser
+            function resetCalculator() {
+                // Garder seulement le premier champ de note
+                const gradeInputs = document.querySelectorAll('.grade-input');
+                
+                for (let i = 1; i < gradeInputs.length; i++) {
+                    gradeInputs[i].remove();
+                }
+                
+                // Réinitialiser le premier champ
+                const firstGradeInput = gradeInputs[0];
+                firstGradeInput.querySelector('.grade').value = '';
+                firstGradeInput.querySelector('.coefficient').value = '1';
+                
+                // Cacher le résultat
+                resultContainer.style.display = 'none';
+                
+                // Réinitialiser la liste
+                updateGradeList();
+                
+                // Cacher les erreurs
+                errorMessage.style.display = 'none';
+                errorMessage.textContent = '';
+            }
+            
+            // Événements
+            addGradeBtn.addEventListener('click', addGradeField);
+            
+            calculateBtn.addEventListener('click', function() {
+                calculateAverage();
+                // Faire défiler jusqu'au résultat
+                resultContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            resetBtn.addEventListener('click', resetCalculator);
+            
+            // Mettre à jour la liste des notes au chargement
+            updateGradeList();
+            
+            // Permettre d'utiliser la touche Entrée pour ajouter des notes
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' && event.target.classList.contains('grade')) {
+                    addGradeField();
+                    // Focus sur le nouveau champ de note
+                    const lastGradeInput = document.querySelectorAll('.grade-input');
+                    lastGradeInput[lastGradeInput.length - 1].querySelector('.grade').focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
